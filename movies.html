@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kids Movie Collection</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(30, 30, 30, 0.95);
+            padding: 40px 40px 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.7em;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ff512f, #dd2476);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .movie-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 18px;
+        }
+        .movie-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, #434343 0%, #262626 100%);
+            margin: 0;
+            padding: 18px 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .movie-item:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+        }
+        .movie-title {
+            font-size: 1.18em;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .movie-year {
+            background: #26d0ce;
+            color: #222;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1.05em;
+            box-shadow: 0 1px 4px rgba(38,208,206,0.18);
+        }
+        .movie-description {
+            display: none;
+            background: rgba(30,30,30,0.98);
+            color: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.22);
+            max-width: 700px;
+            margin: 40px auto;
+            position: relative;
+            animation: fadeIn 0.3s;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 24px;
+            padding: 10px 22px;
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+            transition: background 0.2s;
+        }
+        .back-btn:hover {
+            background: linear-gradient(90deg, #26d0ce 0%, #1a2980 100%);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Kids Movie Collection</h1>
+        <ul class="movie-list" id="movieList">
+            <li class="movie-item" data-movie="lionking">
+                <span class="movie-title">The Lion King</span>
+                <span class="movie-year">1994</span>
+            </li>
+            <li class="movie-item" data-movie="frozen">
+                <span class="movie-title">Frozen</span>
+                <span class="movie-year">2013</span>
+            </li>
+            <li class="movie-item" data-movie="toystory">
+                <span class="movie-title">Toy Story</span>
+                <span class="movie-year">1995</span>
+            </li>
+            <li class="movie-item" data-movie="findingnemo">
+                <span class="movie-title">Finding Nemo</span>
+                <span class="movie-year">2003</span>
+            </li>
+            <li class="movie-item" data-movie="moana">
+                <span class="movie-title">Moana</span>
+                <span class="movie-year">2016</span>
+            </li>
+            <li class="movie-item" data-movie="shrek">
+                <span class="movie-title">Shrek</span>
+                <span class="movie-year">2001</span>
+            </li>
+            <li class="movie-item" data-movie="despicableme">
+                <span class="movie-title">Despicable Me</span>
+                <span class="movie-year">2010</span>
+            </li>
+            <li class="movie-item" data-movie="up">
+                <span class="movie-title">Up</span>
+                <span class="movie-year">2009</span>
+            </li>
+            <li class="movie-item" data-movie="cars">
+                <span class="movie-title">Cars</span>
+                <span class="movie-year">2006</span>
+            </li>
+            <li class="movie-item" data-movie="monstersinc">
+                <span class="movie-title">Monsters, Inc.</span>
+                <span class="movie-year">2001</span>
+            </li>
+            <!-- Add more kids movies here -->
+        </ul>
+        <div id="movieDescription" class="movie-description"></div>
+    </div>
+    <script>
+    // Kids movie descriptions
+    const movieDescriptions = {
+        lionking: {
+            title: "The Lion King (1994)",
+            desc: "A young lion prince flees his kingdom after the murder of his father, only to learn the true meaning of responsibility and bravery."
+        },
+        frozen: {
+            title: "Frozen (2013)",
+            desc: "When the newly crowned Queen Elsa accidentally uses her power to turn things into ice, her sister Anna teams up with a mountain man, his playful reindeer, and a snowman to save the kingdom."
+        },
+        toystory: {
+            title: "Toy Story (1995)",
+            desc: "A cowboy doll is profoundly threatened and jealous when a new spaceman figure supplants him as top toy in a boy's room."
+        },
+        findingnemo: {
+            title: "Finding Nemo (2003)",
+            desc: "After his son is captured in the Great Barrier Reef and taken to Sydney, a timid clownfish sets out on a journey to bring him home."
+        },
+        moana: {
+            title: "Moana (2016)",
+            desc: "An adventurous teenager sails out on a daring mission to save her people, with help from the demigod Maui."
+        },
+        shrek: {
+            title: "Shrek (2001)",
+            desc: "An ogre, Shrek, embarks on a quest to rescue Princess Fiona with the help of a talkative donkey."
+        },
+        despicableme: {
+            title: "Despicable Me (2010)",
+            desc: "A supervillain adopts three girls from an orphanage and finds his life changed in unexpected ways."
+        },
+        up: {
+            title: "Up (2009)",
+            desc: "An old man ties thousands of balloons to his house and flies to South America, but discovers a young stowaway."
+        },
+        cars: {
+            title: "Cars (2006)",
+            desc: "A hot-shot race-car named Lightning McQueen gets waylaid in Radiator Springs, where he finds the true meaning of friendship and family."
+        },
+        monstersinc: {
+            title: "Monsters, Inc. (2001)",
+            desc: "In a world of monsters, two friends must return a little girl to her home after she accidentally enters their realm."
+        }
+        // Add more kids movie descriptions here
+    };
+
+    const movieList = document.getElementById('movieList');
+    const descDiv = document.getElementById('movieDescription');
+
+    movieList.addEventListener('click', function(e) {
+        const item = e.target.closest('.movie-item');
+        if (!item) return;
+        const key = item.getAttribute('data-movie');
+        if (!movieDescriptions[key]) return;
+        movieList.style.display = 'none';
+        descDiv.innerHTML = `<button class="back-btn" onclick="showList()">Back</button><h2>${movieDescriptions[key].title}</h2><p>${movieDescriptions[key].desc}</p>`;
+        descDiv.style.display = 'block';
+    });
+
+    window.showList = function() {
+        descDiv.style.display = 'none';
+        movieList.style.display = 'grid';
+    }
+    </script>
+</body>
+</html>
